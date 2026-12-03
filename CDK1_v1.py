@@ -129,7 +129,29 @@ with st.expander("About", expanded=True):
     st.write("""
     **pCDK1i_v1.0** predicts whether a molecule is CDK1 **Active** or **Inactive**
     using a machine learning model.
+
+    ### Summary of Model Performance
+
     """)
+
+    metrics_df = pd.DataFrame({
+        "Dataset": ["Training", "Test", "External Validation"],
+        "Accuracy": [0.931213, 0.819527, 0.8132],
+        "Sensitivity": [0.935574, 0.848315, 0.8426],
+        "Specificity": [0.926332, 0.787500, 0.7826],
+        "F1-score": [0.934920, 0.831956, 0.8217],
+        "AUC": [0.985567, 0.911657, 0.896]
+    })
+
+    st.table(
+        metrics_df.style.format({
+            "Accuracy": "{:.3f}",
+            "Sensitivity": "{:.3f}",
+            "Specificity": "{:.3f}",
+            "F1-score": "{:.3f}",
+            "AUC": "{:.3f}"
+        })
+    )
 
 st.sidebar.image(logo_url)
 st.sidebar.success("Thank you for using pCDK1i_v1.0")
